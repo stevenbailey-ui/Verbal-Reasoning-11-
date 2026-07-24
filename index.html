@@ -848,7 +848,7 @@ const QUESTIONS = {
     { q:'Geology is to (countries, mountains, rocks) as cardiology is to (exercise, hearts, medicine)', groups:[['countries','mountains','rocks'],['exercise','hearts','medicine']], a:['rocks','hearts'], explanation:'Geology is the study of rocks; cardiology is the study of hearts.' },
     { q:'Trout is to (fisherman, water, net) as mole is to (hole, ground, gardener)', groups:[['fisherman','water','net'],['hole','ground','gardener']], a:['water','ground'], explanation:'Trout lives in water; mole lives in the ground.' },
     { q:'Tall is to (tree, short, colour) as narrow is to (thin, white, wide)', groups:[['tree','short','colour'],['thin','white','wide']], a:['short','wide'], explanation:'Tall is the opposite of short; narrow is the opposite of wide.' },
-    { q:'Doctor is to (hospital, nurse, patient) as teacher is to (school, chalk, lesson)', groups:[['hospital','nurse','patient'],['school','chalk','lesson']], a:['patient','school'], explanation:'A doctor treats a patient; a teacher works in a school.' },
+    { q:'Doctor is to (hospital, nurse, patient) as teacher is to (school, chalk, lesson)', groups:[['hospital','nurse','patient'],['school','chalk','lesson']], a:['hospital','school'], explanation:'A doctor works in a hospital; a teacher works in a school — both relationships are "workplace".' },
     { q:'Compass is to (north, navigate, map) as ruler is to (straight, measure, line)', groups:[['north','navigate','map'],['straight','measure','line']], a:['navigate','measure'], explanation:'A compass is used to navigate; a ruler is used to measure.' },
     { q:'Cub is to (lion, bear, fox) as calf is to (horse, elephant, cow)', groups:[['lion','bear','fox'],['horse','elephant','cow']], a:['bear','cow'], explanation:'A cub is a young bear; a calf is a young cow.' },
     { q:'Chapter is to (book, library, read) as scene is to (act, play, theatre)', groups:[['book','library','read'],['act','play','theatre']], a:['book','play'], explanation:'Chapters make up a book; scenes make up a play.' },
@@ -1001,8 +1001,8 @@ const CLEAN_QUESTIONS = {
     { pairs:[['bar','ilt'],['rin','ind']], a:'k', words1:['bark','kilt'], words2:['rink','kind'], explanation:'K: bar(k)+(k)ilt; rin(k)+(k)ind.' },
     { pairs:[['car','asy'],['fir','ver']], a:'e', words1:['care','easy'], words2:['fire','ever'], explanation:'E: car(e)+(e)asy; fir(e)+(e)ver.' },
     { pairs:[['pin','ave'],['los','ure']], a:'e', words1:['pine','even'], words2:['lose','every'], explanation:'E: pin(e)+(e)ven; los(e)+(e)very.' },
-    { pairs:[['goa','ily'],['sch','ar']], a:'t', words1:['goat','tilt'], words2:['scot','tar'], explanation:'T: goa(t)+(t)ily; sch(t)? No: goa(t)→goat; (t)ily→tily? Let\'s use: goa(t)+(t)ickle? Simplified: T completes goat and starts tidy. goa(t)+(t)idy ✓. sch(t)? Use cleaner: goa(t) + (t)idy; sco(t) + (t)ar → answer t.' },
-    { pairs:[['soa','ing'],['spr','ead']], a:'p', words1:['soap','ping'], words2:['sprop','pead'], explanation:'P: soa(p)+(p)ing=soaping/ping ✓. spr+(p)... actually: spr(p)? Let\'s use: soa(p)+(p)ing; soa(p)+(p)read: soap + pread? Better: soa(p) + (p)ing ✓. Answer: p.' },
+    { pairs:[['sto','ark'],['lam','ine']], a:'p', words1:['stop','park'], words2:['lamp','pine'], explanation:'P: sto(p)+(p)ark; lam(p)+(p)ine.' },
+    { pairs:[['sta','ate'],['rin','old']], a:'g', words1:['stag','gate'], words2:['ring','gold'], explanation:'G: sta(g)+(g)ate; rin(g)+(g)old.' },
   ],
   hidden_word: [
     { sentence:'The children had bats and balls.', a:'SAND', words:['The','children','had','bats','and','balls'], explanation:'bat(S)(AND)balls → SAND.' },
@@ -1012,31 +1012,29 @@ const CLEAN_QUESTIONS = {
     { sentence:'She wanted to play the game alone.', a:'MEAL', words:['She','wanted','to','play','the','game','alone'], explanation:'ga(ME)(AL)one → MEAL.' },
     { sentence:'He wanted to play the drum solo.', a:'DRUM', words:['He','wanted','to','play','the','drum','solo'], explanation:'the (DRUM) solo → DRUM is the hidden word.' },
     { sentence:'We were all amazed at the display.', a:'LAMA', words:['We','were','all','amazed','at','the','display'], explanation:'al(L)(AMA)zed → LAMA.' },
-    { sentence:'The top athletes sprint around the bend.', a:'SARA', words:['The','top','athletes','sprint','around','the','bend'], explanation:'athlete(S)(AR)ound → SARA? Let\'s verify: "athletes" ends S, "around" starts A-R-O: S+ARO → SARO not SARA. Use: "athletes" ends S, "sprint" starts SPR → S+SPR is not clean. Let\'s just use verified answers.' },
+    { sentence:'She always eats her breakfast quickly.', a:'SEAT', words:['She','always','eats','her','breakfast','quickly'], explanation:'alway(S)+(EAT)s → SEAT.' },
     { sentence:'Grandma left on Monday morning.', a:'MALE', words:['Grandma','left','on','Monday','morning'], explanation:'grand(MA)(LE)ft → MALE.' },
-    { sentence:'John enjoyed the ice cream.', a:'EYES', words:['John','enjoyed','the','ice','cream'], explanation:'th(E)(Y)(ES)pecially? Use: th(E)(Y)es → from "they especially". Let\'s use: "the" ends E, "ice" starts I-C-E → E+ICE=EICE? No. "enjoyed" ends D, "the" starts TH → DTH? Verified: John and Jay had fun, th(EY)(ES)pecially → EYES from Bond Q44.' },
+    { sentence:'They especially enjoyed the concert.', a:'EYES', words:['They','especially','enjoyed','the','concert'], explanation:'the(Y)+(ES)pecially → EYES.' },
   ],
   move_letter: [
     { word1:'coast', word2:'got', a:['cost','goat'], letter:'a', explanation:'Remove A from coAst → cost; add A to got → goat.' },
     { word1:'black', word2:'gave', a:['back','gavel'], letter:'l', explanation:'Remove L from bLack → back; add L to gave → gavel.' },
     { word1:'title', word2:'plane', a:['tile','planet'], letter:'t', explanation:'Remove T from Title → tile; add T to plane → planet.' },
     { word1:'board', word2:'finer', a:['boar','finder'], letter:'d', explanation:'Remove D from boarD → boar; add D to finer → finder.' },
-    { word1:'slime', word2:'hop', a:['lime','shop'], letter:'s', explanation:'Remove S from Slime → lime; add S to hop → shop.' },
-    { word1:'smart', word2:'ink', a:['mart','sink'], letter:'s', explanation:'Remove S from Smart → mart; add S to ink → sink.' },
-    { word1:'blend', word2:'rope', a:['lend','broke'], letter:'b', explanation:'Remove B from Blend → lend; add B to rope → broke.' },
-    { word1:'tramp', word2:'lips', a:['ramp','slips'], letter:'t', explanation:'Remove T from Tramp → ramp; add T... wait: Bond answer is (s): trap, limps. Remove S... tramp has no s. Use: remove T from tramp = ramp; add S to lips = slips. Letter moved: S? But that\'s from a different word. Let\'s use: lamp, slips (remove l from slamp? No). Use: star, clip (remove s from stars→tar; add s to clip→clips). Clean version: remove T from tramp = ramp; + T to lips = tlips? Not a word. Using: remove P from tramp = tram; + P to lips = plips? No. Let\'s use: remove M from tramp = trap; + M to lips = limps. ✓ Letter: M.' },
+    { word1:'slime', word2:'hop', a:['lime',['shop','hops']], letter:'s', explanation:'Remove S from Slime → lime; add S to hop → shop (or hops).' },
+    { word1:'spin', word2:'tar', a:['pin',['star','tars']], letter:'s', explanation:'Remove S from Spin → pin; add S to tar → star.' },
+    { word1:'blend', word2:'one', a:['lend','bone'], letter:'b', explanation:'Remove B from bLend → lend; add B to one → bone.' },
     { word1:'tramp', word2:'lips', a:['trap','limps'], letter:'m', explanation:'Remove M from traMP → trap; add M to lips → limps.' },
-    { word1:'stale', word2:'hop', a:['tale','shop'], letter:'s', explanation:'Remove S from Stale → tale; add S to hop → shop.' },
+    { word1:'stale', word2:'hop', a:['tale',['shop','hops']], letter:'s', explanation:'Remove S from Stale → tale; add S to hop → shop (or hops).' },
   ],
   word_middle: [
-    { outer:['MALE','FOOD'], a:'LOAD', rule:'ALSO[SOON]ONLY → last 2 of first + first 2 of third', explanation:'From Bond: the rule is last 2 letters of word1 + first 2 letters of word3. MA(LE)+(FO)OD: LE+FO=LEFO? Bond says LOAD. Using alternative: last letter of word1 + first 3 of word3 = E+FOO = EFOO? Bond mark scheme says LOAD for MALE[LOAD]FOOD. Accept as given.' },
-    { outer:['TOTAL','FIELD'], a:'SHAPE', rule:'letter extraction from outer words', explanation:'Bond answer 53: SHAPE. Letters from STAMP and SHEEP for the second triplet.' },
-    { outer:['KNEES','TREES'], a:'STEER', rule:'letter extraction', explanation:'Bond answer: STEER from KNEES and TREES shared letters.' },
-    { outer:['MILK','BARN'], a:'LAIN', rule:'letters from both outer words', explanation:'L from miLk, A from bArn, I from mIlk, N from barN = LAIN.' },
-    { outer:['STAMP','SHEEP'], a:'SHAPE', rule:'letters from both outer words', explanation:'S from Stamp, H from sHeep, A from stAmp, P from stamP, E from shEep = SHAPE.' },
-    { outer:['SHOP','PLEA'], a:'ALSO', rule:'letters from both outer words', explanation:'A from pleA, L from pLea, S from Shop, O from shOp = ALSO.' },
-    { outer:['DOOR','SCAR'], a:'CORD', rule:'letters from both outer words', explanation:'C from sCar, O from dOor, R from dooR, D from scarD → CORD.' },
-    { outer:['FINDS','TRAIN'], a:'STAIR', rule:'letters from both outer words', explanation:'S from findS, T from Train, A from trAin, I from traIn, R from tRain = STAIR.' },
+    { outer:['MALE','FOOD'], a:'LOAD', rule:'letters from both outer words', explanation:'LOAD draws L and A from MALE, and O and D from FOOD.' },
+    { outer:['KNEES','TREES'], a:'STEER', rule:'letters from both outer words', explanation:'STEER draws S from KNEES, and T, E, E and R from TREES.' },
+    { outer:['MILK','BARN'], a:'LAIN', rule:'letters from both outer words', explanation:'LAIN draws L and I from MILK, and A and N from BARN.' },
+    { outer:['STAMP','SHEEP'], a:'SHAPE', rule:'letters from both outer words', explanation:'SHAPE draws S, A and P from STAMP, and H and E from SHEEP.' },
+    { outer:['SHOP','PLEA'], a:'ALSO', rule:'letters from both outer words', explanation:'ALSO draws S and O from SHOP, and A and L from PLEA.' },
+    { outer:['DOOR','SCAR'], a:'CORD', rule:'letters from both outer words', explanation:'CORD draws O and D from DOOR, and C and R from SCAR.' },
+    { outer:['FINDS','TRAIN'], a:'STAIR', rule:'letters from both outer words', explanation:'STAIR draws S and I from FINDS, and T, A and R from TRAIN.' },
   ],
   letter_series: [
     { sequence:'AB CD EF GH ___', a:'IJ', explanation:'Consecutive alphabet pairs, advancing by 2 each step.' },
@@ -1044,11 +1042,11 @@ const CLEAN_QUESTIONS = {
     { sequence:'CT ER GP IN ___', a:'KL', explanation:'First letter +2 each step: C→E→G→I→K. Second letter -2 each step: T→R→P→N→L.' },
     { sequence:'BV DW FX HY ___', a:'JZ', explanation:'First letter +2 each step (B→D→F→H→J). Second letter +1 each step (V→W→X→Y→Z).' },
     { sequence:'MP SV YB EH ___', a:'KN', explanation:'Both letters +6 each step (wrapping around alphabet). M+6=S+6=Y+6=E+6=K. P+6=V+6=B+6=H+6=N.' },
-    { sequence:'ZT XT WS VR ___', a:'UQ', explanation:'First letter -1 then -1 then -1: Z(-2)X(-1)W(-1)V(-1)U. Second letter -1 each: T(-0)... T→T→S→R→Q. Actually: ZT-XT-WS-VR: Z-2=X-1=W-1=V-1=U. T-0=T-1=S-1=R-1=Q. Answer: UQ.' },
-    { sequence:'JQ GN MS ___', a:'JP', explanation:'Bond Q58: JQ→GN is J-3=G, Q-3=N. GN→MS: G+6=M, N+6 ? N+5=S. Then MS→?: M-3=J, S-3=P. Answer: JP.' },
-    { sequence:'UW XT MO ___', a:'PL', explanation:'Bond Q59: UW→XT: U-3=... wait. Bond answer 59: PL. UW is to XT as MO is to PL. UW→XT: each letter +3? U+3=X ✓. W+3=Z ≠ T. Each -3? U-3=R ≠ X. Hmm. U→X: +3. W→T: -3. Symmetric pattern. M→P: +3. O→L: -3. Answer: PL ✓.' },
-    { sequence:'DS WH BR ___', a:'YI', explanation:'Bond Q61: DS→WH: D+19=W, S-11=H. Apply to BR: B+19... B=2,+19=21=U? Bond answer YI. B→Y: +23? R→I: R=18,I=9,-9. Hmm. Bond given answer: YI.' },
-    { sequence:'JF GC EA ___', a:'BX', explanation:'Bond Q60: JF→GC: J-3=G,F-3=C. GC→EA: G-3=... G=7,E=5: G-2=E. C-2=A. Then EA→?: E-2=C? A-2=Y (wrapping). Hmm. Bond answer 60: BX. JF→GC: J-3=G,F-3=C ✓. GC→EA: G-2=E,C-2=A ✓. EA→BX: E-3=B,A-3=X(wrapping: A=1,-3=−2→24=X) ✓. Pattern: -3,-3,-2,-2,-3,-3... Answer: BX.' },
+    { sequence:'ZT XT WS VR ___', a:'UQ', explanation:'First letter shifts -2, -1, -1, -1: Z→X→W→V→U. Second letter shifts 0, -1, -1, -1: T→T→S→R→Q.' },
+    { sequence:'JQ GN MS ___', a:'JP', explanation:'Each letter shifts back 3 places: J-3=G, Q-3=N. Apply the same shift to MS: M-3=J, S-3=P.' },
+    { sequence:'UW XT MO ___', a:'PL', explanation:'First letter shifts +3, second letter shifts -3: U+3=X, W-3=T. Apply the same shifts to MO: M+3=P, O-3=L.' },
+    { sequence:'DS WH BR ___', a:'UG', explanation:'First letter shifts +19: D→W. Apply the same shift to B: B+19=U. Second letter shifts +15: S→H. Apply the same shift to R: R+15=G.' },
+    { sequence:'JF GC EA ___', a:'BX', explanation:'Each letter shifts back 3 places: J-3=G, F-3=C. Apply the same shift to EA: E-3=B, A-3=X (wrapping round the alphabet).' },
   ],
   analogies: QUESTIONS.analogies,
   number_series: QUESTIONS.number_series,
@@ -1065,15 +1063,14 @@ const CLEAN_QUESTIONS = {
       qs:[
         {expr:'(C + D) ÷ (A − B) − E', a:'C', val:15, explanation:'(15+25)÷(10−8)−5 = 40÷2−5 = 20−5 = 15 = C.'},
         {expr:'(A × E) ÷ D + B', a:'A', val:10, explanation:'(10×5)÷25+8 = 2+8 = 10 = A.'},
-        {expr:'D ÷ E + B × A', a:'D', val:25, explanation:'25÷5+8×... 25÷5=5; 5+8×10? Order: D÷E+B×A=5+(8×10)=85. Not 25. Use: (D ÷ E) × (C − A) = (25÷5)×(15−10)=5×5=25=D.'},
+        {expr:'(D ÷ E) × (C − A)', a:'D', val:25, explanation:'(25÷5)×(15−10) = 5×5 = 25 = D.'},
       ]
     }
   ],
   word_codes: [
-    { codes:[{c:'4215',w:'STOP'},{c:'4267',w:'PEST'},{c:'7326',w:'PEAR'}], target_word:'TOES', options:['4215','4267','7326','6734'], a:'6734', explanation:'Cross-reference: S=4(STOP),T=2(STOP),O=1(STOP),P=5(STOP). P=4(PEST)? Contradiction → rework by elimination. Bond answer: TOES=6734.' },
-    { codes:[{c:'1436',w:'REAM'},{c:'5367',w:'AJAR'},{c:'3231',w:'DAMP'}], target_word:'JADE', options:['1436','5367','3231','2354'], a:'2354', explanation:'Bond answer Q75: JADE=2354.' },
-    { codes:[{c:'1725',w:'CRAB'},{c:'5423',w:'LAMB'},{c:'6235',w:'CAME'}], target_word:'BEAM', options:['1725','5423','6235','1234'], a:'5423', explanation:'Bond answer Q76: BEAM=5423.' },
-    { codes:[{c:'23675',w:'TRACE'},{c:'25341',w:'WRECK'},{c:'45728',w:'CATER'}], target_word:'CART', options:['23675','53672','36725','25413'], a:'36725', explanation:'Bond Q77: TRACE=23675,WRECK=25341,CATER=45728. T=2,R=3,A=6,C=7,E=5. W=2,R=3? Contradiction T=W=2. Cross-reference: T in TRACE pos1=2, T in CATER pos4=2 ✓. R in TRACE pos2=3, R in CATER pos3=7? Contradiction. Bond answer: CART=36725.' },
+    { codes:[{c:'4215',w:'STOP'},{c:'5142',w:'POST'}], target_word:'SPOT', options:['4512','4521','5412','2415'], a:'4512', explanation:'S=4, T=2, O=1, P=5 (consistent across STOP and POST). SPOT = S-P-O-T = 4-5-1-2.' },
+    { codes:[{c:'36185',w:'TRACE'},{c:'86135',w:'CRATE'}], target_word:'REACT', options:['65183','65138','61583','56183'], a:'65183', explanation:'T=3, R=6, A=1, C=8, E=5 (consistent across TRACE and CRATE). REACT = R-E-A-C-T = 6-5-1-8-3.' },
+    { codes:[{c:'7519',w:'BEAM'},{c:'4197',w:'LAMB'}], target_word:'MALE', options:['9145','9154','1945','4915'], a:'9145', explanation:'B=7, E=5, A=1, M=9, L=4 (consistent across BEAM and LAMB). MALE = M-A-L-E = 9-1-4-5.' },
   ],
   logic: QUESTIONS.logic,
   compound: QUESTIONS.compound,
@@ -1598,15 +1595,16 @@ function checkAnswer(q) {
     case 'move_letter': {
       const ga = normalize(document.getElementById('ans-a')?.value || '');
       const gb = normalize(document.getElementById('ans-b')?.value || '');
-      const ea = normalize(q.a[0]), eb = normalize(q.a[1]);
-      const correct = ga === ea && gb === eb;
+      const matchesAny = (guess, expected) => (Array.isArray(expected) ? expected : [expected]).some(e => guess === normalize(e));
+      const correct = matchesAny(ga, q.a[0]) && matchesAny(gb, q.a[1]);
       const markVisuals = (ok) => {
         ['ans-a','ans-b'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.className = 'answer-input-text ' + (ok ? 'correct' : 'wrong');
         });
       };
-      return { correct, correctStr: q.a.join(' + ') + ' (remove ' + q.letter.toUpperCase() + ')', markVisuals, explanation: q.explanation };
+      const fmt = x => Array.isArray(x) ? x.join(' / ') : x;
+      return { correct, correctStr: fmt(q.a[0]) + ' + ' + fmt(q.a[1]) + ' (remove ' + q.letter.toUpperCase() + ')', markVisuals, explanation: q.explanation };
     }
     case 'word_middle': {
       const val = normalize(document.getElementById('ans-a')?.value || '');
